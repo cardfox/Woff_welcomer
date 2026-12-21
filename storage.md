@@ -1,0 +1,25 @@
+
+app.command('/pineapples', async ({ command, ack, say }) => {
+    {
+        await say(`:pineapple::pineapple::pineapple:I love pineapples, <@${event.user}> loves pineapples, everyone should join the pina party!`)
+    }
+    });
+
+
+// match any message that contains 'poem'
+app.message(/^poem\b/i, async ({ message, say}) => {
+    //handle only newly posted messages here
+    if (
+        message.subtype === undefined ||
+        message.subtype === 'bot_message' ||
+        message.subtype === 'file_share' ||
+        message.subtype === 'thread_broadcast'
+    ) {
+        await say(`Roses are red\nI can not write an illiad\nI can entertain you well though\nfor I am but a humble bromeliad.`);
+    }
+});
+    
+app.event("member_joined_channel", async ({ event, say }) => {
+    if (event.channel === process.env.CHANNEL_ID) {
+        await say(`<@${event.user}> has joined! One more bromeliad for the family ig`)
+    }

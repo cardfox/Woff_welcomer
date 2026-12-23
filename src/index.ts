@@ -10,7 +10,13 @@ const app = new App({
 
 
 (async () => {
-    
+
+    app.event("member_joined_channel", async ({ event, say }) => {
+        if (event.channel === process.env.CHANNEL_ID) {
+            await say(`<@${event.user}> has joined! One more bromeliad for the family ig`)
+        }
+    })
+        
 app.command('/pineapples', async ({ command, ack, respond }) => {
     //acknowledge command request immediately, within 3 seconds
     await ack();
@@ -35,12 +41,6 @@ app.message(/^poem\b/i, async ({ message, say}) => {
     }
 });
     
-app.event("member_joined_channel", async ({ event, say }) => {
-    if (event.channel === process.env.CHANNEL_ID) {
-        await say(`<@${event.user}> has joined! One more bromeliad for the family ig`)
-    }
-})
-
 await app.start(process.env.PORT || 3000);
 
 app.logger.info('your slack bot is running!');

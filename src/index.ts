@@ -11,19 +11,18 @@ const app = new App({
 
 (async () => {
 
-    app.event("member_joined_channel", async ({ event, say }) => {
+    app.event('member_joined_channel', async ({ event, say }) => {
         if (event.channel === process.env.CHANNEL_ID) {
             await say(`<@${event.user}> has joined! One more bromeliad for the family ig`)
         }
     })
         
-app.command('/pineapples', async ({ command, ack, respond }) => {
+app.command('/pineappletime', async ({ command, ack, respond }) => {
     //acknowledge command request immediately, within 3 seconds
     await ack();
-
-    
         await respond({
             text: `:pineapple::pineapple::pineapple:I love pineapples, <@${command.user_id}> loves pineapples, everyone should join the pina party!`,
+            response_type: 'in_channel',
         });
     });
 
